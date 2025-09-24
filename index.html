@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PureCity</title>
+    <meta name="description" content="AI-powered waste management app for smart segregation, tracking, and sustainable city living. Classify waste instantly with our mobile-friendly PWA." />
+    <meta name="keywords" content="waste segregation, AI classification, recycling, smart city, waste management, PWA, sustainability" />
+    <meta name="author" content="Smart City Solutions" />
+    <meta name="theme-color" content="#22c55e" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="PureCity - AI-Powered Waste Management" />
+    <meta property="og:description" content="Transform waste management with AI-powered classification, real-time tracking, and community reporting." />
+    <meta property="og:image" content="/hero-image.jpg" />
+    <meta property="og:url" content="https://wastesmart.app" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="PureCity - AI-Powered Waste Management" />
+    <meta name="twitter:description" content="Transform waste management with AI-powered classification, real-time tracking, and community reporting." />
+    <meta name="twitter:image" content="/hero-image.jpg" />
+
+    <!-- PWA Configuration -->
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="canonical" href="https://wastesmart.app/" />
+    
+    <!-- Apple Touch Icons -->
+  <!-- Favicon -->
+<link rel="icon" type="image/png" href="/purecity.png" />
+<link rel="apple-touch-icon" href="/purecity.png" />
+
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    
+    <!-- PWA Service Worker Registration -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js')
+            .then((registration) => {
+              console.log('SW registered: ', registration);
+            })
+            .catch((registrationError) => {
+              console.log('SW registration failed: ', registrationError);
+            });
+        });
+      }
+    </script>
+  </body>
+</html>

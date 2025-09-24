@@ -1,0 +1,167 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* PureCity PWA Design System */
+
+@layer base {
+  :root {
+    /* Eco-friendly color palette */
+    --background: 120 20% 98%;
+    --foreground: 150 25% 15%;
+
+    /* Card system */
+    --card: 0 0% 100%;
+    --card-foreground: 150 25% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 150 25% 15%;
+
+    /* Waste segregation colors */
+    --primary: 142 76% 36%; /* Rich green for eco/wet waste */
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 200 89% 47%; /* Blue for dry waste */
+    --secondary-foreground: 0 0% 100%;
+
+    --tertiary: 25 95% 53%; /* Orange for e-waste */
+    --tertiary-foreground: 0 0% 100%;
+
+    /* UI colors */
+    --muted: 120 20% 95%;
+    --muted-foreground: 150 10% 45%;
+
+    --accent: 142 76% 36%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 120 20% 90%;
+    --input: 120 20% 96%;
+    --ring: 142 76% 36%;
+
+    --radius: 0.75rem;
+
+    /* Gradients */
+    --gradient-eco: linear-gradient(135deg, hsl(142 76% 36%), hsl(166 72% 40%));
+    --gradient-water: linear-gradient(135deg, hsl(200 89% 47%), hsl(220 89% 55%));
+    --gradient-ewaste: linear-gradient(135deg, hsl(25 95% 53%), hsl(35 95% 60%));
+    --gradient-bg: linear-gradient(135deg, hsl(120 20% 98%), hsl(140 30% 96%));
+
+    /* Shadows */
+    --shadow-soft: 0 4px 20px -2px hsl(142 76% 36% / 0.1);
+    --shadow-eco: 0 8px 25px -5px hsl(142 76% 36% / 0.3);
+    --shadow-glass: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 150 25% 8%;
+    --foreground: 120 20% 95%;
+
+    --card: 150 25% 10%;
+    --card-foreground: 120 20% 95%;
+
+    --popover: 150 25% 10%;
+    --popover-foreground: 120 20% 95%;
+
+    --primary: 142 76% 45%;
+    --primary-foreground: 150 25% 8%;
+
+    --secondary: 200 89% 55%;
+    --secondary-foreground: 150 25% 8%;
+
+    --tertiary: 25 95% 60%;
+    --tertiary-foreground: 150 25% 8%;
+
+    --muted: 150 25% 12%;
+    --muted-foreground: 120 10% 65%;
+
+    --accent: 142 76% 45%;
+    --accent-foreground: 150 25% 8%;
+
+    --destructive: 0 84% 65%;
+    --destructive-foreground: 150 25% 8%;
+
+    --border: 150 25% 18%;
+    --input: 150 25% 15%;
+    --ring: 142 76% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    background: var(--gradient-bg);
+  }
+
+  /* Glass morphism effects */
+  .glass {
+    backdrop-filter: blur(16px) saturate(180%);
+    background-color: rgba(255, 255, 255, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.125);
+    box-shadow: var(--shadow-glass);
+  }
+
+  .glass-card {
+    backdrop-filter: blur(10px) saturate(200%);
+    background-color: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: var(--shadow-soft);
+  }
+
+  /* Smooth animations */
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-pulse-slow {
+    animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  /* Waste bin indicators */
+  .bin-wet {
+    background: var(--gradient-eco);
+  }
+
+  .bin-dry {
+    background: var(--gradient-water);
+  }
+
+  .bin-ewaste {
+    background: var(--gradient-ewaste);
+  }
+}
